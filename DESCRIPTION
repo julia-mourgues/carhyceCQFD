@@ -1,0 +1,30 @@
+Package: carhyceCQFD
+Title: Outils de Mise en Qualité des Données CARHYCE
+Version: 0.0.0.9000
+Authors@R: 
+    person(
+        given = "Julia",
+        family = "Mourgues",
+        role = c("aut", "cre"),
+        email = "julia.mourgues@ofb.gouv.fr")
+Description: Outils permettant d'importer les données brutes CARHYCE, de construire les tables de travail et de générer automatiquement les fiches de mise en qualité pour chaque station.
+License: GPL (>= 3)
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+Imports:
+    dplyr,
+    tidyr,
+    sf,
+    ggplot2,
+    ggiraph,
+    ggpattern,
+    ggspatial,
+    ggtext,
+    gt,
+    DT,
+    htmltools,
+    rlang,
+    data.table,
+    tools,
+    rmarkdown
+Config/roxygen2/version: 8.1.2
