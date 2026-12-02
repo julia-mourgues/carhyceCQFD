@@ -1,4 +1,4 @@
-# carhyceCQFD - CARHYCE *C*ontrole *Q*ualité *F*iches *D*onnées
+# carhyceCQFD - CARHYCE <ins>C</ins>ontrôle <ins>Q</ins>ualité <ins>F</ins>iches <ins>D</ins>onnées
 
 L'objectif du package {carhyceCQFD} est de pouvoir créer des fiches permettant
 de visualiser les données bancarisées dans la base CARHYCE.

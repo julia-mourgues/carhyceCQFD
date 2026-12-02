@@ -59,30 +59,70 @@ generer_toutes_fiches_stations <- function(
 
     id <- stations_etude[i]
 
-    lib <- table_stations_etude |>
+    # Informations de la station
+    infos_station <- table_stations_etude |>
       dplyr::filter(
         .data$Code_station_SANDRE == id
-      ) |>
+      )
+
+    # Libellé station
+    lib <- infos_station |>
       dplyr::pull(
         .data$SME_LB_STATION_MESURE_EAUX_SURFACE
       ) |>
+      stats::na.omit() |>
       base::unique()
 
-    dept <- table_stations_etude |>
-      dplyr::filter(
-        .data$Code_station_SANDRE == id
-      ) |>
+    # Département
+    dept <- infos_station |>
       dplyr::pull(
         .data$SME_CD_DEPARTEMENT
       ) |>
+      stats::na.omit() |>
       base::unique()
+
+    # Contrôles de cohérence
+    if (base::length(lib) != 1) {
+
+      base::message(
+        "ERREUR station ",
+        id,
+        " : libellé station absent ou multiple"
+      )
+
+      next
+    }
+
+    if (base::length(dept) != 1) {
+
+      base::message(
+        "ERREUR station ",
+        id,
+        " : département absent ou multiple (",
+        paste(dept, collapse = ", "),
+        ")"
+      )
+
+      next
+    }
+
+    # Conversion explicite en caractère
+    lib <- base::as.character(lib)
+    dept <- base::as.character(dept)
+
+    # Nettoyage des caractères problématiques pour un nom de fichier
+    lib_fichier <- gsub(
+      "[\\\\/:*?\"<>|]",
+      "_",
+      lib
+    )
 
     dossier_dept <- base::file.path(
       dossier_sortie,
       dept
     )
 
-    # Créer le dossier département si besoin
+    # Création du dossier département
     base::dir.create(
       dossier_dept,
       recursive = TRUE,
@@ -93,7 +133,7 @@ generer_toutes_fiches_stations <- function(
       "Génération de la fiche ",
       i,
       "/",
-      length(stations_etude),
+      base::length(stations_etude),
       " - Station ",
       id,
       " ",
@@ -105,27 +145,36 @@ generer_toutes_fiches_stations <- function(
       {
 
         generer_une_fiche_station(
+
           code_station = id,
+
           table_ope_transect_point =
             table_ope_transect_point,
+
           table_transect_facies_berge =
             table_transect_facies_berge,
+
           table_granulo =
             table_granulo,
+
           region_etude =
             region_etude,
+
           structure_etude =
             structure_etude,
+
           auteurs_etude =
             auteurs_etude,
+
           output_dir =
             dossier_dept,
+
           output_file =
             base::paste0(
               "Station-",
               id,
               "-",
-              lib,
+              lib_fichier,
               ".html"
             )
         )
@@ -134,7 +183,7 @@ generer_toutes_fiches_stations <- function(
           "Fiche créée : Station-",
           id,
           "-",
-          lib,
+          lib_fichier,
           ".html"
         )
 
@@ -149,8 +198,9 @@ generer_toutes_fiches_stations <- function(
           e$message
         )
 
-        # Supprimer le dossier vide créé inutilement
+        # Supprimer le dossier département s'il est vide
         if (
+          base::dir.exists(dossier_dept) &&
           base::length(
             base::list.files(
               dossier_dept,
