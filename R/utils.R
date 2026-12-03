@@ -34,3 +34,47 @@ nom_fichier_valide <- function(x) {
 
   x
 }
+
+#' Vérifier que la carte peut être produite et éviter un echec
+#'
+#' @keywords internal
+#' @noRd
+#' @keywords internal
+#' @noRd
+
+carte_station_securisee <- function(
+    Table_ope_transect_point,
+    code_station
+) {
+
+  tryCatch(
+
+    {
+
+      coord_ppt <- table_coord_ppt(
+        Table_ope_transect_point,
+        code_station
+      )
+
+      carte_station(coord_ppt)
+
+    },
+
+    error = function(e) {
+
+      htmltools::div(
+
+        class = "alerte-orange",
+
+        paste(
+          "⚠ Carte non générée :",
+          e$message
+        )
+
+      )
+
+    }
+
+  )
+
+}

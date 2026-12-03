@@ -68,31 +68,35 @@ info_station <- prepare_data_sta(data=Table_ope_transect_point,
 tab <- table_info_station(data=info_station)
 
 #si il y a plus d'un point de prélèvement, on affiche une carte à coté du tableau
-if(info_station$nombre_pt_prelevement > 1){
+if (info_station$nombre_pt_prelevement > 1) {
 
-  coord_ppt <- table_coord_ppt(
+  carte <- carte_station_securisee(
     Table_ope_transect_point,
     params$code_station
   )
 
-  carte <- carte_station(coord_ppt)
-
   htmltools::tagList(
+
     htmltools::div(
+
       style = "display:flex; gap:10px; align-items:flex-start;",
+
       htmltools::div(
         style = "width:40%;",
         tab
       ),
+
       htmltools::div(
         style = "width:60%;",
         carte
       )
+
     )
+
   )
 
 } else {
-#si un seul point de prélèvement, affichage du tableau seul
+
   tab
 
 }
