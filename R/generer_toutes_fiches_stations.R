@@ -73,6 +73,8 @@ generer_toutes_fiches_stations <- function(
       stats::na.omit() |>
       base::unique()
 
+
+
     # Département
     dept <- infos_station |>
       dplyr::pull(
@@ -87,7 +89,8 @@ generer_toutes_fiches_stations <- function(
       base::message(
         "ERREUR station ",
         id,
-        " : libellé station absent ou multiple"
+        " : nombre de libellés trouvés = ",
+        base::length(lib)
       )
 
       next
@@ -111,11 +114,8 @@ generer_toutes_fiches_stations <- function(
     dept <- base::as.character(dept)
 
     # Nettoyage des caractères problématiques pour un nom de fichier
-    lib_fichier <- gsub(
-      "[\\\\/:*?\"<>|]",
-      "_",
-      lib
-    )
+    lib_fichier <- nom_fichier_valide(lib)
+
 
     dossier_dept <- base::file.path(
       dossier_sortie,

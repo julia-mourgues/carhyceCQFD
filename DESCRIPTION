@@ -1,6 +1,6 @@
 Package: carhyceCQFD
 Title: Outils de Mise en Qualité des Données CARHYCE
-Version: 0.1.0
+Version: 0.1.1
 Authors@R: 
     person(
         given = "Julia",
