@@ -73,7 +73,7 @@ graph_n_transect<- function(data){
         levels = base::unique(.data$code_pt_prelevement)),
       lib_n_tra = dplyr::case_when(
         .data$n_tra <13 ~ "Nombre de transects insuffisant",
-        .data$n_tra <15 ~"Nombre de transects accept\u00e9 mais \u00e9valuation d\u00e9rad\u00e9e",
+        .data$n_tra <15 ~"Nombre de transects accept\u00e9 mais \u00e9valuation d\u00e9grad\u00e9e",
         TRUE ~"Nombre de transects OK"
       )
     )
@@ -113,7 +113,7 @@ graph_n_transect<- function(data){
     ggplot2::scale_fill_manual(
       values = c(
         "Nombre de transects OK" = "steelblue",
-        "Nombre de transects accept\u00e9 mais \u00e9valuation d\u00e9rad\u00e9e" = "orange",
+        "Nombre de transects accept\u00e9 mais \u00e9valuation d\u00e9grad\u00e9e" = "orange",
         "Nombre de transects insuffisant" = "red"))+
 
     #mise en forme du graphique
@@ -748,8 +748,8 @@ graph_LPB_LM_tra <- function(data){
     ggplot2::scale_y_continuous(limits = c(min_y, max_y)) +
     ggplot2::theme_bw() +
     ggplot2::labs(
-      title = "Comparaison des largeurs plein bord et largeurs mouillées par
-      transect et <br> par opération",
+      title = "Comparaison des largeurs plein bord et largeurs mouill\u00e9es par
+      transect et <br> par op\u00e9ration",
       x = "Num\u00e9ro de transect",
       y = "Largeur (m)",
       fill = "Type de largeur"
