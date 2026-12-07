@@ -73,7 +73,7 @@ graph_n_transect<- function(data){
         levels = base::unique(.data$code_pt_prelevement)),
       lib_n_tra = dplyr::case_when(
         .data$n_tra <13 ~ "Nombre de transects insuffisant",
-        .data$n_tra <15 ~"Nombre de transects accepté mais évaluation déradée",
+        .data$n_tra <15 ~"Nombre de transects accept\u00e9 mais \u00e9valuation d\u00e9rad\u00e9e",
         TRUE ~"Nombre de transects OK"
       )
     )
@@ -113,17 +113,17 @@ graph_n_transect<- function(data){
     ggplot2::scale_fill_manual(
       values = c(
         "Nombre de transects OK" = "steelblue",
-        "Nombre de transects accepté mais évaluation déradée" = "orange",
+        "Nombre de transects accept\u00e9 mais \u00e9valuation d\u00e9rad\u00e9e" = "orange",
         "Nombre de transects insuffisant" = "red"))+
 
     #mise en forme du graphique
     ggplot2::scale_y_continuous(limits = c(0, max_y)) +
     ggplot2::theme_bw() +
     ggplot2::labs(
-      title = "Comparaison du nombre de transects entre opérations ",
-      x="Date opération",
+      title = "Comparaison du nombre de transects entre op\u00e9rations ",
+      x="Date op\u00e9ration",
       y = "Nombre de transects",
-      fill="Légende")+
+      fill="L\u00e9gende")+
     ggplot2::theme(
       axis.title = ggplot2::element_text(size=8, face="bold"),
       axis.text= ggplot2::element_text(size=7),
@@ -157,8 +157,8 @@ graph_n_transect<- function(data){
     #afficher un message pour prévenir et donner l'identifiant de l'opération
     base::cat(
       base::paste0(
-        "<div class='alerte-rouge'>",
-        "⚠ Valeur Nombre de transects manquante pour l'opération : ",
+        "<div class=\'alerte-rouge\'>",
+        "\u26a0 Valeur Nombre de transects manquante pour l\'op\u00e9ration : ",
         base::paste(ope_na$OPE_ID, collapse = ", "),
         "</div>"
       )
@@ -173,7 +173,7 @@ graph_n_transect<- function(data){
           xmax = .data$xmax,
           ymin = -Inf,
           ymax = Inf,
-          pattern = "Donnée manquante"
+          pattern = "Donn\u00e9e manquante"
         ),
         inherit.aes = FALSE,
         pattern_fill = "lightcoral",
@@ -184,7 +184,7 @@ graph_n_transect<- function(data){
         fill = "white"
       )+
       ggpattern::scale_pattern_manual(
-        values=c("Donnée manquante" = "stripe") # hachures
+        values=c("Donn\u00e9e manquante" = "stripe") # hachures
       )+
       #ajout d'un rectangle interactif par dessus
       ggiraph::geom_rect_interactive(
@@ -333,13 +333,13 @@ graph_n_points_tra<- function(data){
           "ope_date: ",
           .data$OPE_DATE_REALISATION,
           "<br>",
-          "numéro de transect: ",
+          "num\u00e9ro de transect: ",
           .data$TRA_NUM,
           "<br>",
           "nombre de points: ",
           .data$n_points,
           "<br>",
-          "nombre théorique: ",
+          "nombre th\u00e9orique: ",
           .data$n_theorique,
           "<br>",
           "protocole: ",
@@ -354,7 +354,7 @@ graph_n_points_tra<- function(data){
                    y=.data$n_max,
                    color=.data$n_max>=.data$n_points,
                    tooltip = base::paste0(
-                     "numéro de transect: ",
+                     "num\u00e9ro de transect: ",
                      .data$TRA_NUM,
                      "<br>",
                      "nombre max de points attendu: ",
@@ -367,7 +367,7 @@ graph_n_points_tra<- function(data){
                    y=.data$n_min,
                    color=.data$n_min<=.data$n_points,
                    tooltip = base::paste0(
-                     "numéro de transect: ",
+                     "num\u00e9ro de transect: ",
                      .data$TRA_NUM,
                      "<br>",
                      "nombre min de points attendu: ",
@@ -393,8 +393,8 @@ graph_n_points_tra<- function(data){
         by = 2))+
     ggplot2::theme_bw() +
     ggplot2::labs(
-      title = "Comparaison du nombre de points par transect entre opérations ",
-      x="Numéro de transect",
+      title = "Comparaison du nombre de points par transect entre op\u00e9rations ",
+      x="Num\u00e9ro de transect",
       y = "Nombre de points")+
     ggplot2::theme(
       axis.title = ggplot2::element_text(size=8, face="bold"),
@@ -573,11 +573,11 @@ graph_prof_point<- function(data){
 
 
     ggplot2::labs(
-      title = "Profondeur des points de chaque transect, par opération",
-      x="Numéro de point",
+      title = "Profondeur des points de chaque transect, par op\u00e9ration",
+      x="Num\u00e9ro de point",
       y = "Profondeur du point (cm)",
-      fill= "Légende",
-      shape="Légende")+
+      fill= "L\u00e9gende",
+      shape="L\u00e9gende")+
     ggplot2::theme(
       axis.title = ggplot2::element_text(size=11, face="bold"),
       plot.title = ggplot2::element_text(size = 12, face = "bold"),
@@ -662,9 +662,9 @@ graph_LPB_LM_tra <- function(data){
   if (nrow(tra_sans_LPB) > 0) {
     base::cat(
       base::paste0(
-        "<div class='alerte-rouge'>",
-        "⚠ Valeur Largeur Plein Bord manquante pour : ",
-        base::paste("Opération ",
+        "<div class=\'alerte-rouge\'>",
+        "\u26a0 Valeur Largeur Plein Bord manquante pour : ",
+        base::paste("Op\u00e9ration ",
                     tra_sans_LPB$OPE_ID,
                     " - Transect ",
                     tra_sans_LPB$TRA_NUM,
@@ -683,9 +683,9 @@ graph_LPB_LM_tra <- function(data){
   if (nrow(tra_sans_LM) > 0) {
     base::cat(
       base::paste0(
-        "<div class='alerte-rouge'>",
-        "⚠ Valeur Largeur mouillée manquante pour : ",
-        base::paste("Opération ",tra_sans_LM$OPE_ID, " - Transect ", tra_sans_LM$TRA_NUM, collapse = ", "),
+        "<div class=\'alerte-rouge\'>",
+        "\u26a0 Valeur Largeur mouill\u00e9e manquante pour : ",
+        base::paste("Op\u00e9ration ",tra_sans_LM$OPE_ID, " - Transect ", tra_sans_LM$TRA_NUM, collapse = ", "),
         "</div>"
       )
     )
@@ -715,7 +715,7 @@ graph_LPB_LM_tra <- function(data){
       ggplot2::aes(
         x = .data$TRA_NUM,
         y = .data$TRA_L_MOUILLEE,
-        fill = "Largeur Mouillée",
+        fill = "Largeur Mouill\u00e9e",
         tooltip = paste0(
           "ope_id: ", .data$OPE_ID,
           "<br>code_ppt: ",.data$code_pt_prelevement,
@@ -731,7 +731,7 @@ graph_LPB_LM_tra <- function(data){
     ggplot2::scale_fill_manual(
       values = c(
         "Largeur Plein Bord" = "#5773CCFF",
-        "Largeur Mouillée" = "#FFB900FF"
+        "Largeur Mouill\u00e9e" = "#FFB900FF"
       )
     ) +
     ggplot2::facet_wrap(~label,
@@ -750,7 +750,7 @@ graph_LPB_LM_tra <- function(data){
     ggplot2::labs(
       title = "Comparaison des largeurs plein bord et largeurs mouillées par
       transect et <br> par opération",
-      x = "Numéro de transect",
+      x = "Num\u00e9ro de transect",
       y = "Largeur (m)",
       fill = "Type de largeur"
     ) +
