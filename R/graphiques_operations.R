@@ -54,8 +54,8 @@ graph_historique_ope <- function(data) {
 
     base::cat(
       base::paste0(
-        "<div class='alerte-rouge'>",
-        "⚠ Date manquante pour l'opération : ",
+        "<div class=\'alerte-rouge\'>",
+        "\u26a0 Date manquante pour l\'op\u00e9ration : ",
         base::paste(ope_sans_date$OPE_ID, collapse = ", "),
         "</div>"
       )
@@ -98,7 +98,7 @@ graph_historique_ope <- function(data) {
         ymax = 1.2,
         fill = .data$couleur,
         tooltip = base::paste0(
-          .data$duree_ans, " ans entre les deux opérations")),
+          .data$duree_ans, " ans entre les deux op\u00e9rations")),
       alpha = 0.4)+
     ggplot2::scale_fill_manual(
       values = c(
@@ -106,7 +106,7 @@ graph_historique_ope <- function(data) {
         "OK Protocole" = "#7FC97F",
         "En retard, acceptable protocole" = "#FDB462",
         "En retard, hors protocole" = "#FB8072"),
-      name = "Intervalle de temps entre opérations")+
+      name = "Intervalle de temps entre op\u00e9rations")+
     #mise en forme de la légende associée
     ggplot2::guides(
       fill = ggplot2::guide_legend(
@@ -139,8 +139,8 @@ graph_historique_ope <- function(data) {
     ggplot2::labs(
       y = NULL,
       x = "Date",
-      title = "Historicité des jours de prospection, et mise en évidence <br> de l'intervalle de temps entre deux opérations consécutives",
-      shape = "Point de prélèvement"
+      title = "Historicit\u00e9 des jours de prospection, et mise en \u00e9vidence <br> de l\'intervalle de temps entre deux op\u00e9rations cons\u00e9cutives",
+      shape = "Point de pr\u00e9l\u00e8vement"
     ) +
     ggplot2::theme_bw() +
     ggplot2::scale_x_date(
@@ -229,8 +229,8 @@ graph_LPB_LM_ope <- function (data){
   if (nrow(ope_sans_LPBEV) > 0) {
     base::cat(
       base::paste0(
-        "<div class='alerte-rouge'>",
-        "⚠ Valeur Largeur Plein Bord manquante pour l'opération : ",
+        "<div class=\'alerte-rouge\'>",
+        "\u26a0 Valeur Largeur Plein Bord manquante pour l\'op\u00e9ration : ",
         base::paste(ope_sans_LPBEV$OPE_ID, collapse = ", "),
         "</div>"
       )
@@ -246,8 +246,8 @@ graph_LPB_LM_ope <- function (data){
   if (nrow(ope_sans_LMEV) > 0) {
     base::cat(
       base::paste0(
-        "<div class='alerte-rouge'>",
-        "⚠ Valeur Largeur mouillée manquante pour l'opération : ",
+        "<div class=\'alerte-rouge\'>",
+        "\u26a0 Valeur Largeur mouill\u00e9e manquante pour l\'op\u00e9ration : ",
         base::paste(ope_sans_LMEV$OPE_ID, collapse = ", "),
         "</div>"
       )
@@ -288,7 +288,7 @@ graph_LPB_LM_ope <- function (data){
       ggplot2::aes(
         x = .data$OPE_ID,
         y = .data$OPE_LMEV,
-        fill = "Largeur Mouillée",
+        fill = "Largeur Mouill\u00e9e",
         tooltip = base::paste0(
           "ope_id: ", .data$OPE_ID,
           "<br>code_ppt: ", .data$code_pt_prelevement,
@@ -305,7 +305,7 @@ graph_LPB_LM_ope <- function (data){
     ggplot2::scale_fill_manual(
       values = c(
         "Largeur Plein Bord" = "#5773CCFF",
-        "Largeur Mouillée" = "#FFB900FF"
+        "Largeur Mouill\u00e9e" = "#FFB900FF"
       )
     ) +
 
@@ -313,8 +313,8 @@ graph_LPB_LM_ope <- function (data){
     ggplot2::scale_y_continuous(limits = c(0, max_y)) +
     ggplot2::theme_bw() +
     ggplot2::labs(
-      title = "Comparaison des largeurs plein bord et largeurs mouillées par opération",
-      x = "Numéro d'opération",
+      title = "Comparaison des largeurs plein bord et largeurs mouill\u00e9es par op\u00e9ration",
+      x = "Num\u00e9ro d\'op\u00e9ration",
       y = "Largeur (m)",
       fill = "Type de largeur"
     ) +
@@ -459,8 +459,8 @@ graph_LR_ope <- function(data) {
     ggplot2::scale_y_continuous(limits = c(0, max_y)) +
     ggplot2::theme_bw() +
     ggplot2::labs(
-      title = "Comparaison des longueurs de station entre opérations ",
-      x="Numéro d'opération",
+      title = "Comparaison des longueurs de station entre op\u00e9rations ",
+      x="Num\u00e9ro d\'op\u00e9ration",
       y = "Longueur (m)")+
     ggplot2::theme(
       axis.title = ggplot2::element_text(size=16, face="bold"),
@@ -496,8 +496,8 @@ graph_LR_ope <- function(data) {
     #afficher un message pour prévenir et donner l'identifiant de l'opération
     base::cat(
       base::paste0(
-        "<div class='alerte-rouge'>",
-        "⚠ Valeur Longueur manquante pour l'opération : ",
+        "<div class=\'alerte-rouge\'>",
+        "\u26a0 Valeur Longueur manquante pour l\'op\u00e9ration : ",
         base::paste(ope_na$OPE_ID, collapse = ", "),
         "</div>"
       )
@@ -512,7 +512,7 @@ graph_LR_ope <- function(data) {
           xmax = .data$xmax,
           ymin = -Inf,
           ymax = Inf,
-          pattern = "Donnée manquante"
+          pattern = "Donn\u00e9e manquante"
         ),
         inherit.aes = FALSE,
         pattern_fill = "lightcoral",
@@ -523,7 +523,7 @@ graph_LR_ope <- function(data) {
         fill = "white"
       )+
       ggpattern::scale_pattern_manual(
-        values=c("Donnée manquante" = "stripe") # hachures
+        values=c("Donn\u00e9e manquante" = "stripe") # hachures
       )+
       #ajout d'un rectangle interactif par dessus
       ggiraph::geom_rect_interactive(
@@ -649,8 +649,8 @@ graph_DIP_ope <- function(data) {
                                            limit_sup_y)) +
     ggplot2::theme_bw() +
     ggplot2::labs(
-      title = "Comparaison des distances inter-points entre opérations ",
-      x="Numéro d'opération",
+      title = "Comparaison des distances inter-points entre op\u00e9rations ",
+      x="Num\u00e9ro d\'op\u00e9ration",
       y = "Distance inter-point (m)")+
     ggplot2::theme(axis.title = ggplot2::element_text(size=16, face="bold"),
                    axis.text= ggplot2::element_text(size=14),
@@ -684,8 +684,8 @@ graph_DIP_ope <- function(data) {
     #afficher un message
     base::cat(
       base::paste0(
-        "<div class='alerte-rouge'>",
-        "⚠ Valeur DIP manquante pour l'opération : ",
+        "<div class=\'alerte-rouge\'>",
+        "\u26a0 Valeur DIP manquante pour l\'op\u00e9ration : ",
         base::paste(ope_na$OPE_ID, collapse = ", "),
         "</div>"
       )
@@ -700,7 +700,7 @@ graph_DIP_ope <- function(data) {
           xmax = .data$xmax,
           ymin = -Inf,
           ymax = Inf,
-          pattern = "Donnée manquante"
+          pattern = "Donn\u00e9e manquante"
         ),
         inherit.aes = FALSE,
         pattern_fill = "lightcoral",
@@ -711,7 +711,7 @@ graph_DIP_ope <- function(data) {
         fill = "white"
       )+
       ggpattern:: scale_pattern_manual(
-        values=c("Donnée manquante" = "stripe")
+        values=c("Donn\u00e9e manquante" = "stripe")
       )+
       #ajout d'un rectangle interactif par dessus
       ggiraph::geom_rect_interactive(
@@ -835,9 +835,9 @@ graph_pente_ope<- function(data) {
     ggplot2::scale_y_continuous(limits = c(0, max_y)) +
     ggplot2::theme_bw() +
     ggplot2::labs(
-      title = "Comparaison des pentes de ligne d'eau mesurées entre <br> opérations ",
-      x="Numéro d'opération",
-      y = "Pente (‰)")+
+      title = "Comparaison des pentes de ligne d\'eau mesur\u00e9es entre <br> op\u00e9rations ",
+      x="Num\u00e9ro d\'op\u00e9ration",
+      y = "Pente (\u2030)")+
     ggplot2::theme(
       axis.title = ggplot2::element_text(size=16, face="bold"),
       axis.text= ggplot2::element_text(size=14),
@@ -872,8 +872,8 @@ graph_pente_ope<- function(data) {
     #afficher un message pour prévenir et donner l'identifiant de l'opération
     base::cat(
       base::paste0(
-        "<div class='alerte-rouge'>",
-        "⚠ Valeur de pente manquante pour l'opération : ",
+        "<div class=\'alerte-rouge\'>",
+        "\u26a0 Valeur de pente manquante pour l\'op\u00e9ration : ",
         base::paste(ope_na$OPE_ID, collapse = ", "),
         "</div>"
       )
@@ -888,7 +888,7 @@ graph_pente_ope<- function(data) {
           xmax = .data$xmax,
           ymin = -Inf,
           ymax = Inf,
-          pattern = "Donnée manquante"
+          pattern = "Donn\u00e9e manquante"
         ),
         inherit.aes = FALSE,
         pattern_fill = "lightcoral",
@@ -899,7 +899,7 @@ graph_pente_ope<- function(data) {
         fill = "white"
       )+
       ggpattern::scale_pattern_manual(
-        values=c("Donnée manquante" = "stripe") # hachures
+        values=c("Donn\u00e9e manquante" = "stripe") # hachures
       )+
       #ajout d'un rectangle interactif par dessus
       ggiraph::geom_rect_interactive(
@@ -1025,9 +1025,9 @@ graph_debit_ope<- function(data) {
     ggplot2::scale_y_continuous(limits = c(0, max_y)) +
     ggplot2::theme_bw() +
     ggplot2::labs(
-      title = "Comparaison des débits mesurés entre opérations ",
-      x="Numéro d'opération",
-      y = "Débit (m3/s)")+
+      title = "Comparaison des d\u00e9bits mesur\u00e9s entre op\u00e9rations ",
+      x="Num\u00e9ro d\'op\u00e9ration",
+      y = "D\u00e9bit (m3/s)")+
     ggplot2::theme(axis.title = ggplot2::element_text(size=16, face="bold"),
                    axis.text= ggplot2::element_text(size=14),
                    plot.title = ggplot2::element_text(size = 16, face = "bold"),
@@ -1062,8 +1062,8 @@ graph_debit_ope<- function(data) {
     #afficher un message pour prévenir et donner l'identifiant de l'opération
     base::cat(
       base::paste0(
-        "<div class='alerte-rouge'>",
-        "⚠ Valeur débit manquante pour l'opération : ",
+        "<div class=\'alerte-rouge\'>",
+        "\u26a0 Valeur d\u00e9bit manquante pour l\'op\u00e9ration : ",
         base::paste(ope_na$OPE_ID, collapse = ", "),
         "</div>"
       )
@@ -1078,7 +1078,7 @@ graph_debit_ope<- function(data) {
           xmax = .data$xmax,
           ymin = -Inf,
           ymax = Inf,
-          pattern = "Donnée manquante"
+          pattern = "Donn\u00e9e manquante"
         ),
         inherit.aes = FALSE,
         pattern_fill = "lightcoral",
@@ -1089,7 +1089,7 @@ graph_debit_ope<- function(data) {
         fill = "white"
       )+
       ggpattern::scale_pattern_manual(
-        values=c("Donnée manquante" = "stripe") # hachures
+        values=c("Donn\u00e9e manquante" = "stripe") # hachures
       )+
       #ajout d'un rectangle interactif par dessus
       ggiraph::geom_rect_interactive(

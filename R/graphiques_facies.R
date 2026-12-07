@@ -46,11 +46,11 @@ graph_facies <- function (data,
       cols = c("FSI_LIBELLE","FAF_LIBELLE"),
       names_to = "Type_facies",
       values_to = "valeur_facies") |>
-    dplyr::arrange(.data$OPE_DATE_REALISATION, .data$TRA_NUM)|>  #mettre dans l'ordre croissant de numéro d'opération
+    dplyr::arrange(.data$OPE_DATE_REALISATION, .data$TRA_NUM)|>  #mettre dans l'ordre croissant de num\u00e9ro d'opération
     dplyr::mutate(
       Type_facies= dplyr::case_when(
-        .data$Type_facies=="FSI_LIBELLE" ~"Faciès simplifié",
-        .data$Type_facies=="FAF_LIBELLE" ~"Faciès affiné",
+        .data$Type_facies=="FSI_LIBELLE" ~"Faci\u00e8s simplifi\u00e9",
+        .data$Type_facies=="FAF_LIBELLE" ~"Faci\u00e8s affin\u00e9",
         TRUE ~ .data$Type_facies
       ),
       label = base::factor(
@@ -96,7 +96,7 @@ graph_facies <- function (data,
           "ope_date: ",
           .data$OPE_DATE_REALISATION,
           "<br>",
-          "Numéro de transect: ",
+          "Num\u00e9ro de transect: ",
           .data$TRA_NUM,
           "<br>",
           .data$Type_facies, ": ",
@@ -114,8 +114,8 @@ graph_facies <- function (data,
       values = c(
         "Mouille" = "navy",
         "Fosse de dissipation"   = "#08519C",
-        "Mouille de concavité"   = "#2171B5",
-        "Fosse d'affouillement"  = "#4292C6",
+        "Mouille de concavit\u00e9"   = "#2171B5",
+        "Fosse d\'affouillement"  = "#4292C6",
         "Plat lentique" = "#1e88e5",
         "Plat courant" = "#26c6da",
         "Radier rapide" = "#80deea",
@@ -125,7 +125,7 @@ graph_facies <- function (data,
         "Rapide"                 = "#2CA25F",
         "Cascade"                = "#7B3294",
         "Chute"                  = "#B2182B",
-        "Non Renseigné" = "grey"
+        "Non Renseign\u00e9" = "grey"
       ),
       na.value = NA,
       na.translate = FALSE
@@ -142,10 +142,10 @@ graph_facies <- function (data,
     #mise en forme générale
     ggplot2::theme_bw() +
     ggplot2::labs(
-      x="Numéro de transect",
+      x="Num\u00e9ro de transect",
       y="",
-      fill="Faciès",
-      title="Répartition des faciès simplifiés et affinés le long des transects, pour chaque opération.")+
+      fill="Faci\u00e8s",
+      title="R\u00e9partition des faci\u00e8s simplifi\u00e9s et affin\u00e9s le long des transects, pour chaque op\u00e9ration.")+
 
     ggplot2::theme(
       plot.title = ggplot2::element_text(

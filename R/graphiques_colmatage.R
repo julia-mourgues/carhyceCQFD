@@ -87,8 +87,8 @@ graph_colmatage_ope <- function(data) {
     #Mise en forme du graphique
     ggplot2::theme_bw() +
     ggplot2::labs(
-      title = "Mesures de colmatage par position latérale, radier et par opération ",
-      x="Position latérale",
+      title = "Mesures de colmatage par position lat\u00e9rale, radier et par op\u00e9ration ",
+      x="Position lat\u00e9rale",
       y = "Valeur colmatage (cm)")+
     ggplot2::theme(axis.title = ggplot2::element_text(size=10, face="bold"),
                    axis.text= ggplot2::element_text(size=9),

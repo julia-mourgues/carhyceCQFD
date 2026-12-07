@@ -73,8 +73,8 @@ graph_granulo <- function(data){
       drop = FALSE)+
     ggplot2::theme_bw()+
     ggplot2::labs(
-      title="Distribution des mesures de granulométrie (Wolman) par opération",
-      x= "Granulométrie",
+      title="Distribution des mesures de granulom\u00e9trie (Wolman) par op\u00e9ration",
+      x= "Granulom\u00e9trie",
       y= "Nombre de valeurs")+
     ggplot2::theme(
       axis.title = ggplot2::element_text(size = 10, face = "bold"),
@@ -102,13 +102,13 @@ graph_granulo <- function(data){
         y = Inf,
         label = base::paste0(
           base::ifelse(.data$n_999 > 0,
-                       base::paste0("⚠ ", .data$n_999, " valeur(s) = -999"),
+                       base::paste0("\u26a0 ", .data$n_999, " valeur(s) = -999"),
                        ""),
           base::ifelse(.data$n_999 > 0 & .data$n_NA > 0,
                        "\n",
                        ""),
           base::ifelse(.data$n_NA > 0,
-                       base::paste0("⚠ ", .data$n_NA, " valeur(s) NA"),
+                       base::paste0("\u26a0 ", .data$n_NA, " valeur(s) NA"),
                        ""))
       )
 
@@ -142,8 +142,8 @@ graph_granulo <- function(data){
 
     base::cat(
       base::paste0(
-        "<div class='alerte-rouge'>",
-        "⚠ Aucune valeur de granulométrie pour : ",
+        "<div class=\'alerte-rouge\'>",
+        "\u26a0 Aucune valeur de granulom\u00e9trie pour : ",
         base::paste(ope_sans_granulo$label_ope, collapse = ", "),
         "</div>"
       )
