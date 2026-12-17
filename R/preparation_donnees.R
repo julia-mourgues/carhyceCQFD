@@ -171,7 +171,7 @@ prepare_table_transects <- function(data,
       OPE_ID_NUM= base::as.numeric(.data$OPE_ID),  #créer une version numérique de la variable OPE_ID
       label = base::paste0("OPE_ID: ", #les labels permettrons de renommer les facettes des graphiques
                            .data$OPE_ID)) |>
-    dplyr::arrange(.data$OPE_ID_NUM)|>  #mettre dans l'ordre croissant de numéro d'opération
+    dplyr::arrange(.data$OPE_ID_NUM)|>  #mettre dans l'ordre croissant de num\u00e9ro d'opération
     #convertir les variables en facteurs ordonnés pour faciliter l'affichage dans les graphiques
     dplyr::mutate(
       OPE_ID = base::factor(
@@ -213,7 +213,7 @@ prepare_table_granulo<-function(data, id_station){
                                .data$OPE_ID, " ; code_pp: ",
                                .data$code_pt_prelevement),
       MGR_MESURES=base::as.numeric(.data$MGR_MESURES)) |>
-    dplyr::arrange(.data$OPE_ID_NUM)|>  #mettre dans l'ordre croissant de numéro d'opération
+    dplyr::arrange(.data$OPE_ID_NUM)|>  #mettre dans l'ordre croissant de num\u00e9ro d'opération
     dplyr::mutate(
       OPE_ID = base::factor(
         .data$OPE_ID,
@@ -250,7 +250,7 @@ prepare_table_colmatage <- function(data, id_station){
                   OPE_ID_NUM= base::as.numeric(.data$OPE_ID),  #créer une version numérique de la variable OPE_ID
                   label_ope = base::paste0("OPE: ", .data$OPE_ID),
                   MCO_MESURE= base::as.numeric(.data$MCO_MESURE)) |>
-    dplyr::arrange(.data$OPE_ID_NUM)|>  #mettre dans l'ordre croissant de numéro d'opération
+    dplyr::arrange(.data$OPE_ID_NUM)|>  #mettre dans l'ordre croissant de num\u00e9ro d'opération
     dplyr::mutate(
       OPE_ID = base::factor(
         .data$OPE_ID,

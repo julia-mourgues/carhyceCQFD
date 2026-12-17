@@ -62,7 +62,7 @@ import_bassin <- function(dossier) {
         # Message indiquant la méthode de lecture utilisée
         base::message("Lecture de ",
                       nom_fichier,
-                      " : méthode avec encoding = 'Latin-1' et fill=TRUE")
+                      " : m\u00e9thode avec encoding = \'Latin-1\' et fill=TRUE")
 
         # Lecture du fichier CSV
         # fill = TRUE permet de compléter les lignes dont le
@@ -82,7 +82,7 @@ import_bassin <- function(dossier) {
         base::message(
           "Lecture de ",
           nom_fichier,
-          " : échec méthode 1 -> tentative avec fill = FALSE ",
+          " : \u00e9chec m\u00e9thode 1 -> tentative avec fill = FALSE ",
           e$message
         )
 

@@ -20,8 +20,8 @@ table_info_station <- function(data){
 
     base::cat(
       base::paste0(
-        "<div class='alerte-rouge'>", #mise en forme définie dans le css
-        "⚠ Plusieurs points de prélèvement !", #message à afficher
+        "<div class=\'alerte-rouge\'>", #mise en forme définie dans le css
+        "\u26a0 Plusieurs points de pr\u00e9l\u00e8vement !", #message à afficher
         "</div>"
       )
     )
@@ -114,7 +114,7 @@ table_info_ope <- function(data, id_station){
       code_pt_prelevement = "point_prelevement",
       OPE_VERSION_PROTOCOLE_LIBELLE = "version_protocole",
       OPE_DATE_REALISATION = "ope_date",
-      RME_NOM ="réseau",
+      RME_NOM ="r\u00e9seau",
       PRO_LIBELLE = "avancement",
       VAL_LIBELLE = "validation",
       QUA_LIBELLE ="qualification"
@@ -153,12 +153,12 @@ dispo_debit <- function(data){
     dplyr::mutate(
       lib_OPE_DEBIT_MESURE = dplyr::if_else(
         base::is.na(.data$OPE_DEBIT_MESURE),
-        "❌",
+        "\u274c",
         base::as.character(.data$OPE_DEBIT_MESURE)
       ),
       lib_OPE_DEBIT_STATION_HYDRO = dplyr::if_else(
         base::is.na(.data$OPE_DEBIT_STATION_HYDRO),
-        "❌",
+        "\u274c",
         base::as.character(.data$OPE_DEBIT_STATION_HYDRO)
       )
     ) |>
@@ -183,8 +183,8 @@ dispo_debit <- function(data){
     ) |>
     gt::cols_label(
       OPE_DATE_REALISATION = "ope_date",
-      lib_OPE_DEBIT_MESURE = "Débit mesuré",
-      lib_OPE_DEBIT_STATION_HYDRO = "Débit station hydro"
+      lib_OPE_DEBIT_MESURE = "D\u00e9bit mesur\u00e9",
+      lib_OPE_DEBIT_STATION_HYDRO = "D\u00e9bit station hydro"
     ) |>
     gt::cols_align(align = "center") |>
     gt::tab_style(
@@ -192,10 +192,10 @@ dispo_debit <- function(data){
       locations = gt::cells_column_labels()
     ) |>
     gt::tab_header(
-      title = "Disponibilité des données de débit par opération"
+      title = "Disponibilit\u00e9 des donn\u00e9es de d\u00e9bit par op\u00e9ration"
     ) |>
     gt::tab_source_note(
-      source_note = gt::md("❌ **Donnée indisponible**")
+      source_note = gt::md("\u274c **Donn\u00e9e indisponible**")
     ) |>
     gt::tab_style(
       style = gt::cell_text(weight = "bold"),
@@ -249,20 +249,20 @@ dispo_SDO <- function(data,
       TRA_NUM= base::as.numeric(.data$TRA_NUM),
       OPE_ID= base::as.numeric(.data$OPE_ID),
       SDO_LIBELLE = dplyr::if_else(
-        base::is.na(.data$SDO_LIBELLE) | .data$SDO_LIBELLE=="Non Renseigné" ,
-        "❌",
+        base::is.na(.data$SDO_LIBELLE) | .data$SDO_LIBELLE=="Non Renseign\u00e9" ,
+        "\u274c",
         base::as.character(.data$SDO_LIBELLE)
       ),
       BER_PRES_ABSENCE_STRATE_ARBOREE = dplyr::case_when(
-        .data$BER_PRES_ABSENCE_STRATE_ARBOREE=="true" ~"Arborée présente",
+        .data$BER_PRES_ABSENCE_STRATE_ARBOREE=="true" ~"Arbor\u00e9e pr\u00e9sente",
         .data$BER_PRES_ABSENCE_STRATE_ARBOREE=="false" ~"Absence",
         TRUE~.data$BER_PRES_ABSENCE_STRATE_ARBOREE),
       BER_PRES_ABSENCE_STRATE_ARBUSTIVE = dplyr::case_when(
-        .data$BER_PRES_ABSENCE_STRATE_ARBUSTIVE=="true" ~"Arbustive présente",
+        .data$BER_PRES_ABSENCE_STRATE_ARBUSTIVE=="true" ~"Arbustive pr\u00e9sente",
         .data$BER_PRES_ABSENCE_STRATE_ARBUSTIVE=="false" ~"Absence",
         TRUE~.data$BER_PRES_ABSENCE_STRATE_ARBUSTIVE),
       BER_PRES_ABSENCE_STRATE_HERBACEE = dplyr::case_when(
-        .data$BER_PRES_ABSENCE_STRATE_HERBACEE=="true" ~"Herbacée présente",
+        .data$BER_PRES_ABSENCE_STRATE_HERBACEE=="true" ~"Herbac\u00e9e pr\u00e9sente",
         .data$BER_PRES_ABSENCE_STRATE_HERBACEE=="false" ~"Absence",
         TRUE~.data$BER_PRES_ABSENCE_STRATE_HERBACEE)
     ) |>
@@ -274,7 +274,7 @@ dispo_SDO <- function(data,
     dplyr::mutate(
       groupe = base::paste(
         base::format(.data$OPE_DATE_REALISATION, "%d/%m/%Y"),
-        "- Opération ",
+        "- Op\u00e9ration ",
         .data$OPE_ID,
         "- Protocole ",
         .data$OPE_VERSION_PROTOCOLE_LIBELLE
@@ -299,9 +299,9 @@ dispo_SDO <- function(data,
     ) |>
     gt::cols_label(
       BER_RIVE = "Rive",
-      BER_PRES_ABSENCE_STRATE_ARBOREE = "Strate arborée",
+      BER_PRES_ABSENCE_STRATE_ARBOREE = "Strate arbor\u00e9e",
       BER_PRES_ABSENCE_STRATE_ARBUSTIVE = "Strate arbustive",
-      BER_PRES_ABSENCE_STRATE_HERBACEE = "Strate herbacée",
+      BER_PRES_ABSENCE_STRATE_HERBACEE = "Strate herbac\u00e9e",
       SDO_LIBELLE= "Strate Dominante"
     ) |>
     gt::tab_style(
@@ -320,7 +320,7 @@ dispo_SDO <- function(data,
       ),
       locations = gt::cells_body(
         columns = SDO_LIBELLE,
-        rows = SDO_LIBELLE == "Pas d'info"
+        rows = SDO_LIBELLE == "Pas d\'info"
       )) |>
     gt::tab_style(
       style = gt::cell_text(
@@ -329,7 +329,7 @@ dispo_SDO <- function(data,
       ),
       locations = gt::cells_body(
         columns = SDO_LIBELLE,
-        rows = SDO_LIBELLE == "Herbacée"
+        rows = SDO_LIBELLE == "Herbac\u00e9e"
       )) |>
     gt::tab_style(
       style = gt::cell_text(
@@ -338,7 +338,7 @@ dispo_SDO <- function(data,
       ),
       locations = gt::cells_body(
         columns = BER_PRES_ABSENCE_STRATE_ARBOREE,
-        rows = BER_PRES_ABSENCE_STRATE_ARBOREE == "Arborée présente"
+        rows = BER_PRES_ABSENCE_STRATE_ARBOREE == "Arbor\u00e9e pr\u00e9sente"
       )
     ) |>
     gt::tab_style(
@@ -348,7 +348,7 @@ dispo_SDO <- function(data,
       ),
       locations = gt::cells_body(
         columns = BER_PRES_ABSENCE_STRATE_ARBUSTIVE,
-        rows = BER_PRES_ABSENCE_STRATE_ARBUSTIVE == "Arbustive présente"
+        rows = BER_PRES_ABSENCE_STRATE_ARBUSTIVE == "Arbustive pr\u00e9sente"
       )
     ) |>
     gt::tab_style(
@@ -358,7 +358,7 @@ dispo_SDO <- function(data,
       ),
       locations = gt::cells_body(
         columns = BER_PRES_ABSENCE_STRATE_HERBACEE,
-        rows = BER_PRES_ABSENCE_STRATE_HERBACEE == "Herbacée présente"
+        rows = BER_PRES_ABSENCE_STRATE_HERBACEE == "Herbac\u00e9e pr\u00e9sente"
       )
     ) |>
     gt::cols_align(align = "center") |>
@@ -367,10 +367,10 @@ dispo_SDO <- function(data,
       locations = gt::cells_column_labels()
     ) |>
     gt::tab_header(
-      title = "Présence des différents types de strate et strate dominante par transect"
+      title = "Pr\u00e9sence des diff\u00e9rents types de strate et strate dominante par transect"
     ) |>
     gt::tab_source_note(
-      source_note = gt::md("❌ **Donnée indisponible**")
+      source_note = gt::md("\u274c **Donn\u00e9e indisponible**")
     ) |>
     gt::tab_style(
       style = gt::cell_text(weight = "bold"),

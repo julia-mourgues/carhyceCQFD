@@ -8,12 +8,12 @@ NULL
 
 nom_fichier_valide <- function(x) {
 
-  x <- gsub("&#39;", "'", x)
-  x <- gsub("&apos;", "'", x)
+  x <- gsub("&#39;", "\'", x)
+  x <- gsub("&apos;", "\'", x)
   x <- gsub("&amp;", "et", x)
 
   x <- gsub(
-    "[\\\\/:*?\"<>|']",
+    "[\\\\/:*?\"<>|\']",
     "_",
     x
   )
@@ -67,7 +67,7 @@ carte_station_securisee <- function(
         class = "alerte-orange",
 
         paste(
-          "⚠ Carte non générée :",
+          "\u26a0 Carte non g\u00e9n\u00e9r\u00e9e :",
           e$message
         )
 

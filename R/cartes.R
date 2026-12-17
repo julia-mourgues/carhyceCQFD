@@ -43,7 +43,7 @@ carte_station <- function(data){
         shape=.data$code_pt_prelevement,
         tooltip = base::paste(
           "Station :", .data$Code_station_SANDRE,
-          "\nPoint de prélèvement :", .data$code_pt_prelevement
+          "\nPoint de pr\u00e9l\u00e8vement :", .data$code_pt_prelevement
         )
       ),
       colour = "darkgreen",
@@ -57,7 +57,7 @@ carte_station <- function(data){
 
     #Mise en forme générale
     ggplot2::labs(
-      title="Visualisation de la position géographique des points de prélèvement",
+      title="Visualisation de la position g\u00e9ographique des points de pr\u00e9l\u00e8vement",
       x = NULL,
       y = NULL
     ) +

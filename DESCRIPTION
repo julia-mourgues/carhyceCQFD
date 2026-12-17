@@ -26,5 +26,10 @@ Imports:
     rlang,
     data.table,
     tools,
-    rmarkdown
+    rmarkdown,
+    stats,
+    grid
 Config/roxygen2/version: 8.1.2
+RoxygenNote: 7.3.3
+Depends: 
+    R (>= 4.1.0)

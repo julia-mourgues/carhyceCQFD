@@ -89,7 +89,7 @@ generer_toutes_fiches_stations <- function(
       base::message(
         "ERREUR station ",
         id,
-        " : nombre de libellés trouvés = ",
+        " : nombre de libell\u00e9s trouv\u00e9s = ",
         base::length(lib)
       )
 
@@ -101,7 +101,7 @@ generer_toutes_fiches_stations <- function(
       base::message(
         "ERREUR station ",
         id,
-        " : département absent ou multiple (",
+        " : d\u00e9partement absent ou multiple (",
         paste(dept, collapse = ", "),
         ")"
       )
@@ -130,7 +130,7 @@ generer_toutes_fiches_stations <- function(
     )
 
     base::message(
-      "Génération de la fiche ",
+      "G\u00e9n\u00e9ration de la fiche ",
       i,
       "/",
       base::length(stations_etude),
@@ -180,7 +180,7 @@ generer_toutes_fiches_stations <- function(
         )
 
         base::message(
-          "Fiche créée : Station-",
+          "Fiche cr\u00e9\u00e9e : Station-",
           id,
           "-",
           lib_fichier,
